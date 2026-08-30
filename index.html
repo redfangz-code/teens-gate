@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Teens Gate</title>
+<meta name="description" content="Teens Gate — discover skills, build projects and learn together.">
+<style>
+:root{--bg:#0b0b10;--panel:#14141c;--panel2:#1b1b25;--line:#2b2b38;--text:#f7f7fb;--muted:#9999a8;--accent:#ff4f81;--accent2:#ff86aa;--good:#70e1a1;--danger:#ff6875}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 Arial,sans-serif}button,input,textarea,select{font:inherit}button{cursor:pointer}
+.app{min-height:100vh}.sidebar{position:fixed;inset:0 auto 0 0;width:240px;background:#111118;border-right:1px solid var(--line);padding:24px 14px;z-index:5}.brand{font-size:24px;font-weight:800;padding:0 10px 28px}.brand b{color:var(--accent)}
+.nav button,.logout{display:block;width:100%;border:0;background:transparent;color:var(--muted);padding:12px 14px;border-radius:10px;text-align:left;margin:3px 0}.nav button:hover,.nav button.active{background:var(--panel2);color:#fff}.logout{margin-top:30px}
+.main{margin-left:240px;padding:24px;max-width:1400px}.top{display:flex;gap:14px;align-items:center;margin-bottom:24px}.search{flex:1;background:var(--panel);border:1px solid var(--line);color:#fff;border-radius:12px;padding:12px 14px;outline:0}.userchip{background:var(--panel);border:1px solid var(--line);padding:10px 13px;border-radius:12px;white-space:nowrap}
+.page{display:none}.page.active{display:block}.hero{padding:38px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(135deg,#252536,#15151e);margin-bottom:28px}.hero h1{font-size:42px;line-height:1.1;margin:0 0 12px}.hero p{max-width:720px;color:var(--muted);font-size:16px}.btn{border:0;background:var(--accent);color:#fff;border-radius:10px;padding:11px 16px;font-weight:700}.btn.secondary{background:var(--panel2);border:1px solid var(--line)}.btn.danger{background:var(--danger)}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.skillsgrid{grid-template-columns:repeat(4,minmax(0,1fr))}.card{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:18px}.card h3{margin:5px 0 7px}.muted{color:var(--muted)}.tag{display:inline-block;background:#292936;color:var(--accent2);padding:4px 8px;border-radius:7px;font-size:11px;font-weight:700}.sectionhead{display:flex;justify-content:space-between;align-items:center;margin:28px 0 14px}.sectionhead h2{margin:0}.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.form{display:grid;gap:11px}.form input,.form textarea,.form select{width:100%;background:#101017;color:#fff;border:1px solid var(--line);border-radius:9px;padding:11px;outline:0}.form textarea{min-height:110px;resize:vertical}.modalback{position:fixed;inset:0;background:#000b;display:none;align-items:center;justify-content:center;z-index:20;padding:18px}.modalback.open{display:flex}.modal{background:var(--panel);border:1px solid var(--line);border-radius:17px;width:min(600px,100%);max-height:90vh;overflow:auto;padding:22px}.modalhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}.close{border:0;background:transparent;color:#aaa;font-size:22px}.empty{padding:28px;text-align:center;border:1px dashed #444;border-radius:14px;color:var(--muted)}.progress{height:9px;background:#292936;border-radius:20px;overflow:hidden}.progress i{display:block;height:100%;background:var(--accent)}.projectactions{margin-top:14px}.statgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.stat{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:15px}.stat strong{font-size:25px;display:block}.chatlist{display:grid;gap:10px;margin-top:16px}.chatitem{display:flex;gap:12px;align-items:center;background:var(--panel);border:1px solid var(--line);padding:13px;border-radius:12px}.chatitem .avatar{width:44px;height:44px;font-size:19px}.chatitem main{flex:1}.chatitem button{margin-left:auto}.messages{height:320px;overflow:auto;background:#0f0f16;border:1px solid var(--line);border-radius:12px;padding:14px;display:grid;align-content:start;gap:9px}.bubble{max-width:78%;padding:9px 12px;border-radius:12px;background:var(--panel2)}.bubble.me{margin-left:auto;background:#5d2940}.composer{display:flex;gap:8px;margin-top:10px}.composer input{flex:1;background:#101017;color:#fff;border:1px solid var(--line);border-radius:9px;padding:11px}.groupmembers{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0}.member{background:var(--panel2);padding:5px 8px;border-radius:7px;font-size:12px}
+.toast{position:fixed;right:22px;bottom:22px;background:#20202b;border:1px solid var(--line);padding:12px 15px;border-radius:10px;display:none;z-index:30}.toast.show{display:block}.avatar{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;background:#292936;font-size:24px}.profilehead{display:flex;gap:15px;align-items:center}.list{display:grid;gap:10px}.listitem{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px}.notice{padding:13px;border:1px dashed #444;border-radius:10px;color:var(--muted)}
+@media(max-width:950px){.sidebar{width:72px}.brand{font-size:0}.brand b{font-size:18px}.nav button{font-size:0;text-align:center}.main{margin-left:72px}.grid{grid-template-columns:repeat(2,1fr)}.skillsgrid{grid-template-columns:repeat(2,1fr)}}@media(max-width:600px){.main{padding:15px}.top{align-items:stretch}.userchip{display:none}.hero{padding:25px}.hero h1{font-size:31px}.grid,.skillsgrid,.statgrid{grid-template-columns:1fr}.sidebar{width:60px}.main{margin-left:60px}.nav button{padding:12px 5px}}
+</style>
+</head>
+<body>
+<div id="authScreen" style="min-height:100vh;display:grid;place-items:center;padding:20px;background:var(--bg)">
+  <div class="modal" style="display:block;max-width:460px;width:100%">
+    <div class="brand" style="padding:0 0 18px">Teens<b>Gate</b></div>
+    <p class="muted" style="margin-bottom:18px">A teen-only space to learn, build, discover and connect.</p>
+    <div class="row" style="margin-bottom:15px"><button class="btn" id="showLogin">Log in</button><button class="btn secondary" id="showRegister">Create account</button></div>
+    <div id="authForm"></div>
+    <div class="notice" style="margin-top:16px">Accounts are limited to ages 13–17. Never share your password, address, school details or other private information with people online.</div>
+  </div>
+</div>
+<div class="app" id="app" style="display:none">
+<aside class="sidebar">
+  <div class="brand">Teens<b>Gate</b></div>
+  <div class="nav">
+    <button data-page="home">🏠 Home</button><button data-page="skills">🧩 Skills</button>
+    <button data-page="projects">🚀 Projects</button><button data-page="discover">🌎 Discover</button><button data-page="messages">💬 Messages</button><button data-page="posts">📝 Feed</button>
+    <button data-page="profile">👤 Profile</button>
+  </div>
+  <button class="logout" id="resetBtn">↻ Reset demo</button>
+</aside>
+
+<main class="main">
+  <div class="top"><input id="search" class="search" placeholder="Search skills, projects and creators…"><button class="btn secondary" id="notifBtn">🔔 <span id="notifCount"></span></button><div class="userchip" id="userChip">👤 Explorer</div></div>
+
+  <section id="home" class="page active">
+    <div class="hero"><h1>Welcome to Teens Gate 🚪</h1><p>Discover what you're good at, learn new skills, build projects and find other young creators.</p><button class="btn" id="exploreBtn">Explore Skills</button></div>
+    <div class="statgrid"><div class="stat"><strong id="statSkills">0</strong><span class="muted">Skills learning</span></div><div class="stat"><strong id="statProjects">0</strong><span class="muted">Projects</span></div><div class="stat"><strong id="statStreak">1</strong><span class="muted">Day streak</span></div></div>
+    <div class="sectionhead"><h2>🔥 Popular skills</h2><button class="btn secondary" onclick="go('skills')">See all</button></div>
+    <div id="homeSkills" class="grid skillsgrid"></div>
+    <div class="sectionhead"><h2>🚀 Recent projects</h2><button class="btn secondary" onclick="go('projects')">Projects</button></div>
+    <div id="homeProjects" class="grid"></div>
+  </section>
+
+  <section id="skills" class="page">
+    <div class="sectionhead"><h1>🧩 Skills</h1><button class="btn" id="addSkillBtn">＋ Add skill</button></div>
+    <div id="skillsGrid" class="grid skillsgrid"></div>
+  </section>
+
+  <section id="projects" class="page">
+    <div class="sectionhead"><h1>🚀 Projects</h1><button class="btn" id="newProjectBtn">＋ New project</button></div>
+    <div id="projectsGrid" class="grid"></div>
+  </section>
+
+  <section id="discover" class="page">
+    <div class="sectionhead"><h1>🌎 Discover</h1></div>
+    <div class="notice">Prototype creator discovery is local to this demo. A production version would use a secure backend, moderation and age-appropriate privacy controls.</div>
+    <div id="discoverGrid" class="grid" style="margin-top:16px"></div>
+  </section>
+
+
+  <section id="posts" class="page">
+    <div class="sectionhead"><h1>📝 Community Feed</h1><button class="btn" id="newPostBtn">＋ New post</button></div>
+    <div class="notice">Keep posts respectful and avoid sharing private information. You can report or block accounts that make you uncomfortable.</div>
+    <div id="postsGrid" class="list" style="margin-top:16px"></div>
+  </section>
+
+  <section id="messages" class="page">
+    <div class="sectionhead"><h1>💬 Messages</h1><button class="btn" id="newGroupBtn">＋ Create group</button></div>
+    <div class="notice">Messaging is currently a local demo. Real private messaging needs a secure backend, authentication, moderation/reporting and privacy controls.</div>
+    <div id="chatList" class="chatlist"></div>
+  </section>
+
+  <section id="profile" class="page">
+    <div class="card"><div class="profilehead"><div class="avatar">🌙</div><div><h1 id="profileName">Teen Explorer</h1><p class="muted" id="profileBio">Learning, building and exploring.</p></div><button class="btn secondary" id="editProfileBtn">Edit profile</button></div></div>
+    <div class="sectionhead"><h2>📈 My progress</h2></div><div id="profileProgress" class="list"></div>
+  </section>
+</main>
+</div>
+
+<div id="modalBack" class="modalback"><div class="modal"><div class="modalhead"><h2 id="modalTitle">Create</h2><button class="close" id="closeModal">×</button></div><div id="modalBody"></div></div></div>
+<div id="toast" class="toast"></div>
+
+<script>
+const API='/api'; let token=localStorage.getItem('tg_token'); let me=null;
+const $=id=>document.getElementById(id);
+function esc(s){return String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]))}
+async function api(path,opts={}){const headers={'Content-Type':'application/json',...(opts.headers||{})};if(token)headers.Authorization='Bearer '+token;const r=await fetch(API+path,{...opts,headers});if(r.status===204)return null;let d={};try{d=await r.json()}catch{}if(!r.ok)throw new Error(d.error||'Something went wrong');return d}
+function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),1800)}
+function openModal(title,body){$('modalTitle').textContent=title;$('modalBody').innerHTML=body;$('modalBack').classList.add('open')}
+function closeModal(){$('modalBack').classList.remove('open')}
+function go(page){document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));$(page).classList.add('active');document.querySelectorAll('.nav button[data-page]').forEach(x=>x.classList.toggle('active',x.dataset.page===page));if(page==='messages')loadChats();if(page==='posts')loadPosts();render();window.scrollTo({top:0,behavior:'smooth'})}
+window.go=go;
+
+function authView(mode){
+ $('authForm').innerHTML=mode==='login'?`<form class="form" id="loginForm"><input id="au" required placeholder="Username"><input id="ap" type="password" required minlength="8" placeholder="Password"><button class="btn">Log in</button></form>`:`<form class="form" id="registerForm"><input id="ru" required pattern="[A-Za-z0-9_]{3,20}" placeholder="Username (3–20 characters)"><input id="rp" type="password" required minlength="8" placeholder="Password (8+ characters)"><input id="ra" type="number" min="13" max="17" required placeholder="Age (13–17)"><button class="btn">Create account</button></form>`;
+ $(mode==='login'?'loginForm':'registerForm').onsubmit=async e=>{e.preventDefault();try{let d=mode==='login'?await api('/auth/login',{method:'POST',body:JSON.stringify({username:$('au').value,password:$('ap').value})}):await api('/auth/register',{method:'POST',body:JSON.stringify({username:$('ru').value,password:$('rp').value,age:Number($('ra').value)})});token=d.token;localStorage.setItem('tg_token',token);await boot()}catch(err){toast(err.message)}};
+}
+$('showLogin').onclick=()=>authView('login');$('showRegister').onclick=()=>authView('register');authView('login');
+
+async function boot(){try{const d=await api('/me');me=d.user;$('authScreen').style.display='none';$('app').style.display='block';$('userChip').textContent='👤 '+me.username;await refreshAll();go('home')}catch{localStorage.removeItem('tg_token');token=null;$('authScreen').style.display='grid';$('app').style.display='none'}}
+async function refreshAll(){await Promise.all([loadSkills(),loadProjects(),loadChats(),loadDiscover(),loadNotifications()]);renderStats();}
+let skills=[],projects=[],chats=[],creators=[],posts=[],notifications=[];
+async function loadSkills(){skills=await api('/skills')}
+async function loadProjects(){projects=await api('/projects')}
+async function loadChats(){try{chats=await api('/conversations');renderChats()}catch{}}
+async function loadDiscover(q=''){creators=await api('/discover'+(q?'?q='+encodeURIComponent(q):''));renderDiscover()}
+async function loadNotifications(){notifications=await api('/notifications');$('notifCount').textContent=notifications.filter(n=>!n.read).length||''}
+async function loadPosts(){posts=await api('/posts');renderPosts()}
+function renderStats(){$('statSkills').textContent=skills.length;$('statProjects').textContent=projects.length}
+function skillCard(s){return `<div class="card searchable"><div style="font-size:28px">${esc(s.icon)}</div><h3>${esc(s.name)}</h3><p class="muted">${esc(s.description)}</p><div class="progress"><i style="width:${s.progress}%"></i></div><div class="row" style="justify-content:space-between;margin-top:7px"><small class="muted">${s.progress}% learned</small><button class="btn secondary" onclick="changeProgress(${s.id})">＋10%</button></div></div>`}
+function projectCard(p){return `<div class="card searchable"><span class="tag">${esc(p.tag)}</span><h3>${esc(p.title)}</h3><p class="muted">${esc(p.description)}</p><small class="muted">By ${esc(p.owner)}</small><div class="row projectactions"><button class="btn secondary" onclick="viewProject(${p.id})">View</button>${Number(p.owner_id)===Number(me.id)?`<button class="btn danger" onclick="deleteProject(${p.id})">Delete</button>`:''}</div></div>`}
+function chatCard(c){return `<div class="chatitem"><div class="avatar">${esc(c.icon)}</div><main><b>${esc(c.name||'Conversation')}</b><div class="muted">${esc(c.last_message||'No messages yet')}</div></main><button class="btn secondary" onclick="openChat(${c.id})">Open</button></div>`}
+function renderChats(){$('chatList').innerHTML=chats.map(chatCard).join('')||'<div class="empty">No conversations yet.</div>'}
+function renderDiscover(){$('discoverGrid').innerHTML=creators.map(c=>`<div class="card searchable"><div class="profilehead"><div class="avatar">${esc(c.avatar)}</div><div><h3>${esc(c.username)}</h3>${c.skills.map(s=>`<span class="tag">${esc(s.name)}</span>`).join(' ')}</div></div><p class="muted">${esc(c.bio||'No bio yet.')}</p><div class="row"><button class="btn secondary" onclick="startMessage(${c.id})">💬 Message</button><button class="btn secondary" onclick="blockUser(${c.id})">Block</button><button class="btn secondary" onclick="reportUser(${c.id})">Report</button></div></div>`).join('')||'<div class="empty">No creators found.</div>'}
+function renderPosts(){$('postsGrid').innerHTML=posts.map(p=>`<article class="listitem"><div class="row"><div class="avatar" style="width:40px;height:40px;font-size:17px">${esc(p.avatar)}</div><b>${esc(p.username)}</b><small class="muted">${new Date(p.created_at).toLocaleString()}</small></div><p>${esc(p.body)}</p><div class="row"><button class="btn secondary" onclick="likePost(${p.id})">${p.liked?'♥':'♡'} ${p.likes}</button><button class="btn secondary" onclick="commentPost(${p.id})">💬 ${p.comments}</button><button class="btn secondary" onclick="reportPost(${p.id})">Report</button></div></article>`).join('')||'<div class="empty">No posts yet.</div>'}
+function render(){renderStats();$('userChip').textContent='👤 '+me.username;$('profileName').textContent=me.username;$('profileBio').textContent=me.bio;$('homeSkills').innerHTML=skills.slice(0,4).map(skillCard).join('');$('skillsGrid').innerHTML=skills.map(skillCard).join('');$('homeProjects').innerHTML=projects.slice(0,3).map(projectCard).join('');$('projectsGrid').innerHTML=projects.length?projects.map(projectCard).join(''):'<div class="empty">No projects yet. Create your first one!</div>';$('profileProgress').innerHTML=skills.map(s=>`<div class="listitem"><div class="row" style="justify-content:space-between"><b>${esc(s.icon)} ${esc(s.name)}</b><span class="muted">${s.progress}%</span></div><div class="progress" style="margin-top:8px"><i style="width:${s.progress}%"></i></div></div>`).join('');renderDiscover();renderChats();renderPosts();searchContent()}
+async function changeProgress(id){try{const s=await api('/skills/'+id+'/progress',{method:'PATCH',body:JSON.stringify({delta:10})});skills=skills.map(x=>x.id===s.id?s:x);render();toast('Progress updated')}catch(e){toast(e.message)}}window.changeProgress=changeProgress;
+async function deleteProject(id){if(!confirm('Delete this project?'))return;try{await api('/projects/'+id,{method:'DELETE'});await loadProjects();render();toast('Project deleted')}catch(e){toast(e.message)}}window.deleteProject=deleteProject;
+function viewProject(id){const p=projects.find(x=>x.id===id);openModal(p.title,`<span class="tag">${esc(p.tag)}</span><p>${esc(p.description)}</p><p class="muted">Created by ${esc(p.owner)}</p>`)}window.viewProject=viewProject;
+$('newProjectBtn').onclick=()=>{openModal('Create a project',`<form class="form" id="projectForm"><input id="ptitle" required placeholder="Project title"><input id="ptag" required placeholder="Category / skill"><textarea id="pdesc" required placeholder="What are you building?"></textarea><button class="btn">Create project</button></form>`);$('projectForm').onsubmit=async e=>{e.preventDefault();try{await api('/projects',{method:'POST',body:JSON.stringify({title:$('ptitle').value,tag:$('ptag').value,description:$('pdesc').value})});closeModal();await loadProjects();render();toast('Project created 🚀')}catch(err){toast(err.message)}}}
+$('addSkillBtn').onclick=()=>{openModal('Add a skill',`<form class="form" id="skillForm"><input id="sname" required placeholder="Skill name"><input id="sicon" maxlength="2" placeholder="Emoji"><textarea id="sdesc" required placeholder="What do you want to learn?"></textarea><button class="btn">Add skill</button></form>`);$('skillForm').onsubmit=async e=>{e.preventDefault();try{const s=await api('/skills',{method:'POST',body:JSON.stringify({name:$('sname').value,icon:$('sicon').value,description:$('sdesc').value})});skills.push(s);closeModal();render();toast('Skill added 🧩')}catch(err){toast(err.message)}}}
+$('editProfileBtn').onclick=()=>{openModal('Edit profile',`<form class="form" id="profileForm"><input id="pname" disabled value="${esc(me.username)}"><input id="pavatar" maxlength="2" value="${esc(me.avatar||'🌙')}" placeholder="Avatar emoji"><textarea id="pbio" required>${esc(me.bio||'')}</textarea><button class="btn">Save profile</button></form>`);$('profileForm').onsubmit=async e=>{e.preventDefault();try{me=(await api('/me',{method:'PATCH',body:JSON.stringify({bio:$('pbio').value,avatar:$('pavatar').value})})).user;closeModal();render();toast('Profile updated')}catch(err){toast(err.message)}}}
+async function startMessage(userId){try{const c=await api('/conversations/direct',{method:'POST',body:JSON.stringify({user_id:userId})});await loadChats();go('messages');openChat(c.id)}catch(e){toast(e.message)}}window.startMessage=startMessage;
+async function openChat(id){const c=chats.find(x=>x.id===id)||await api('/conversations/'+id+'/messages');let msgs=await api('/conversations/'+id+'/messages');openModal(c.name||'Conversation',`<div class="messages" id="messagesBox">${msgs.map(m=>`<div class="bubble ${m.sender_id===me.id?'me':''}"><small class="muted">${esc(m.username)}</small><br>${esc(m.body)}</div>`).join('')}</div><div class="composer"><input id="chatInput" maxlength="2000" placeholder="Write a message…"><button class="btn" id="sendMsg">Send</button></div>`);$('sendMsg').onclick=async()=>{const body=$('chatInput').value.trim();if(!body)return;try{await api('/conversations/'+id+'/messages',{method:'POST',body:JSON.stringify({body})});$('chatInput').value='';openChat(id);loadChats()}catch(e){toast(e.message)}}}
+$('newGroupBtn').onclick=()=>{openModal('Create a group',`<form class="form" id="groupForm"><input id="gname" required placeholder="Group name"><input id="gmembers" placeholder="Member usernames, comma separated"><div class="notice">Only existing Teens Gate accounts can be added.</div><button class="btn">Create group</button></form>`);$('groupForm').onsubmit=async e=>{e.preventDefault();try{const names=$('gmembers').value.split(',').map(x=>x.trim()).filter(Boolean);let ids=[];for(const n of names){const d=await api('/search?q='+encodeURIComponent(n));const exact=d.users.find(u=>u.username.toLowerCase()===n.toLowerCase());if(exact)ids.push(exact.id)}const c=await api('/conversations/group',{method:'POST',body:JSON.stringify({name:$('gname').value,member_ids:ids})});closeModal();await loadChats();go('messages');toast('Group created 👥')}catch(err){toast(err.message)}}}
+$('newPostBtn').onclick=()=>{openModal('Create a post',`<form class="form" id="postForm"><textarea id="postBody" maxlength="5000" required placeholder="Share something you're learning, building or thinking about…"></textarea><button class="btn">Post</button></form>`);$('postForm').onsubmit=async e=>{e.preventDefault();try{await api('/posts',{method:'POST',body:JSON.stringify({body:$('postBody').value})});closeModal();await loadPosts();go('posts');toast('Posted 📝')}catch(err){toast(err.message)}}}
+async function likePost(id){try{await api('/posts/'+id+'/like',{method:'POST'});await loadPosts()}catch(e){toast(e.message)}}window.likePost=likePost;
+async function commentPost(id){openModal('Add a comment',`<form class="form" id="commentForm"><textarea id="commentBody" maxlength="1000" required placeholder="Your comment…"></textarea><button class="btn">Comment</button></form>`);$('commentForm').onsubmit=async e=>{e.preventDefault();try{await api('/posts/'+id+'/comments',{method:'POST',body:JSON.stringify({body:$('commentBody').value})});closeModal();await loadPosts();toast('Comment added')}catch(err){toast(err.message)}}}window.commentPost=commentPost;
+async function blockUser(id){if(!confirm('Block this account? They will no longer appear in your discovery/results.'))return;try{await api('/users/'+id+'/block',{method:'POST'});await loadDiscover();toast('Account blocked')}catch(e){toast(e.message)}}window.blockUser=blockUser;
+async function reportUser(id){const reason=prompt('Reason for report:');if(!reason)return;try{await api('/reports',{method:'POST',body:JSON.stringify({reported_user_id:id,reason})});toast('Report submitted')}catch(e){toast(e.message)}}window.reportUser=reportUser;
+async function reportPost(id){const reason=prompt('Reason for report:');if(!reason)return;try{await api('/reports',{method:'POST',body:JSON.stringify({reported_post_id:id,reason})});toast('Report submitted')}catch(e){toast(e.message)}}window.reportPost=reportPost;
+$('notifBtn').onclick=async()=>{await loadNotifications();openModal('Notifications',notifications.length?notifications.map(n=>`<div class="listitem"><b>${esc(n.type)}</b><p>${esc(n.text)}</p><small class="muted">${new Date(n.created_at).toLocaleString()}</small></div>`).join(''):'<div class="empty">No notifications.</div>');await api('/notifications/read',{method:'POST'});notifications=notifications.map(n=>({...n,read:1}));$('notifCount').textContent=''};
+function searchContent(){const q=$('search').value.toLowerCase().trim();document.querySelectorAll('.searchable').forEach(el=>el.style.display=!q||el.innerText.toLowerCase().includes(q)?'':'none');if(q)loadDiscover(q).catch(()=>{})}
+$('search').oninput=searchContent;$('closeModal').onclick=closeModal;$('modalBack').onclick=e=>{if(e.target.id==='modalBack')closeModal()};document.querySelectorAll('.nav button[data-page]').forEach(b=>b.onclick=()=>go(b.dataset.page));$('exploreBtn').onclick=()=>go('skills');
+$('resetBtn').onclick=()=>{localStorage.removeItem('tg_token');token=null;location.reload()};
+boot();
+</script>
+</body>
+</html>
